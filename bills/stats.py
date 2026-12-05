@@ -13,20 +13,69 @@ class Statistics:
         self.bills = bills
 
     def find_top_sell_product(self) -> (Product, int):
-        # Write here your code
-        pass
+      appearances = {}
+        for bill in self.bills:
+            for product in bill.products:
+
+                if product in appearances:
+                    appearances[product] += 1
+                else:
+                    appearances[product] = 1
+
+        if not appearances:
+            return Non 0
+        top_product = max(ae,ppearances, key=appearances.get)
+        return top_product, appearances[top_product]
 
     def find_top_two_sellers(self) -> list:
-        # Write here your code
-        pass
+        seller_sales = {}
 
+        for bill in self.bills:
+
+            seller = bill.seller
+            total = bill.calculate_total()
+
+            if seller in seller_sales:
+                seller_sales[seller] += total
+            else:
+                seller_sales[seller] = total
+
+        ordered_sellers = sorted(seller_sales.items(), key=lambda item: item[1], reverse=True)
+        return [seller for seller, total in ordered_sellers[:2]]
+        
     def find_buyer_lowest_total_purchases(self) -> (Buyer, float):
-        # Write here your code
-        pass
+        buyer_purchases = {}
+
+        for bill in self.bills:
+
+            buyer = bill.buyer
+            total = bill.calculate_total()
+
+            if buyer in buyer_purchases:
+                buyer_purchases[buyer] += total
+            else:
+                buyer_purchases[buyer] = total
+
+        if not buyer_purchases:
+            return None, 0.0
+
+        lowest_buyer = min(buyer_purchases,key=buyer_purchases.get)
+        return lowest_buyer, buyer_purchases[lowest_buyer]
 
     def order_products_by_tax(self, order_type: OrderType) -> tuple:
-        # Write here your code
-        pass
+        product_taxes = {}
+
+        for bill in self.bills:
+            for product in bill.products:
+
+                if product in product_taxes:
+                    continue
+
+                product_taxes[product] = product.calculate_total_taxes()
+                
+        reverse = (order_type == OrderType.DES)
+        ordered_products = sorted(product_taxes.items(),key=lambda item: item[1],reverse=reverse)
+        return ordered_products
 
     def show(self):
         # Do not change this method
