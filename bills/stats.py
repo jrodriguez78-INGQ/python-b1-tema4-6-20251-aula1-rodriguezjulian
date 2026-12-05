@@ -14,8 +14,8 @@ class Statistics:
 
     def find_top_sell_product(self) -> (Product, int):
       appearances = {}
-        for bill in self.bills:
-            for product in bill.products:
+      for bill in self.bills:
+        for product in bill.products:
 
                 if product in appearances:
                     appearances[product] += 1
@@ -23,8 +23,8 @@ class Statistics:
                     appearances[product] = 1
 
         if not appearances:
-            return Non 0
-        top_product = max(ae,ppearances, key=appearances.get)
+            return None, 0
+        top_product = max(appearances, key=appearances.get)
         return top_product, appearances[top_product]
 
     def find_top_two_sellers(self) -> list:
