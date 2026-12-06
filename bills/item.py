@@ -47,7 +47,7 @@ class Product:
 
     def calculate_total(self) -> float:
         return (self.quantity * self.price) + self.calculate_total_taxes()
-        pass
+        
 
     def __eq__(self, another):
         # Do not change this method
