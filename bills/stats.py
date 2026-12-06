@@ -18,9 +18,9 @@ class Statistics:
         for product in bill.products:
 
                 if product in appearances:
-                    appearances[product] += 1
+                    appearances[product] += product.quantity
                 else:
-                    appearances[product] = 1
+                    appearances[product] = product.quantity
 
         if not appearances:
             return None, 0
@@ -69,9 +69,9 @@ class Statistics:
             for product in bill.products:
 
                 if product in product_taxes:
-                    continue
-
-                product_taxes[product] = product.calculate_total_taxes()
+                    product_taxes[product] += product.calculate_total_taxes()
+                else: 
+                    product_taxes[product] = product.calculate_total_taxes()
                 
         reverse = (order_type == OrderType.DES)
         ordered_products = sorted(product_taxes.items(),key=lambda item: item[1],reverse=reverse)
