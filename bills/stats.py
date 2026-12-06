@@ -18,9 +18,9 @@ class Statistics:
         for product in bill.products:
 
                 if product in appearances:
-                    appearances[product] += product.quantity
+                    appearances[product] += 1
                 else:
-                    appearances[product] = product.quantity
+                    appearances[product] = 1
 
         if not appearances:
             return None, 0
